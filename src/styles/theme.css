@@ -1,0 +1,106 @@
+:root {
+  /* Vibrant Tech-Elite Palette (Electric Burgundy + Bright Gold) */
+  --color-primary: #a81c3a; /* More vibrant electric burgundy */
+  --color-primary-dark: #80142b;
+  --color-primary-light: #d62d55;
+  --color-accent-gold: #e2b35a; /* Brighter, more luminous gold */
+  --color-accent-gold-light: #f5d18d;
+  
+  /* Silicon Valley Neutral Palette */
+  --color-black: #050505;
+  --color-white: #ffffff;
+  --color-bg-light: #f8f9fb;
+  --color-gray-50:  #f9fafb;
+  --color-gray-100: #f2f4f7;
+  --color-gray-200: #e4e7ec;
+  --color-gray-400: #98a2b3;
+  --color-gray-600: #475467;
+  --color-gray-900: #101828;
+  
+  /* Precision Elevation Shadows (Layered) */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 4px 8px -2px rgba(16, 24, 40, 0.06), 0 2px 4px -2px rgba(16, 24, 40, 0.03);
+  --shadow-lg: 0 12px 16px -4px rgba(16, 24, 40, 0.08), 0 4px 6px -2px rgba(16, 24, 40, 0.03);
+  --shadow-premium: 0 24px 48px -12px rgba(168, 28, 58, 0.12);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+  
+  /* Cinematic Transitions */
+  --transition-fast: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-cinematic: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Modern Typography Scale */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-tighter: -0.04em;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-light);
+  color: var(--color-gray-900);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  letter-spacing: var(--letter-spacing-tight);
+  font-weight: 800;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 4rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
+}
+
+.section {
+  padding: 10rem 0;
+}
+
+.btn {
+  padding: 1rem 2.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  border-radius: 0;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-primary {
+  background-color: var(--color-accent-gold);
+  color: var(--color-white);
+  border: none;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 1px solid var(--color-white);
+  color: var(--color-white);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+}

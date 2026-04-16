@@ -1,0 +1,174 @@
+.services-page {
+  padding-top: 80px;
+}
+
+.services-header {
+  padding: 6rem 0 3rem;
+  text-align: left;
+}
+
+.services-intro {
+  font-size: 1.5rem;
+  color: var(--color-gray-600);
+  max-width: 800px;
+  margin-top: 2rem;
+  line-height: 1.4;
+}
+
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+  gap: 6rem;
+}
+
+.service-item.reverse {
+  flex-direction: row-reverse;
+}
+
+.service-image-container {
+  flex: 1;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-burgundy);
+  color: white;
+}
+
+.service-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.service-item:hover .service-image {
+  transform: scale(1.05);
+}
+
+.service-text {
+  flex: 1;
+}
+
+.service-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-gray-100);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.service-name {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: var(--color-black);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.service-description {
+  font-size: 1.1rem;
+  color: var(--color-gray-600);
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 992px) {
+  .service-item, .service-item.reverse {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  
+  .services-list {
+    gap: 6rem;
+  }
+}
+
+/* ── DOMAINES D'EXPERTISE INSTITUTIONNELS ───────────────────────── */
+.services-subtitle {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.expertise-details-section {
+  background: white;
+  padding: 8rem 0;
+}
+
+.expertise-header-box {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.expertise-lead {
+  font-size: 1.15rem;
+  color: var(--color-gray-600);
+  max-width: 800px;
+  margin: 1.5rem auto 0;
+  line-height: 1.8;
+}
+
+.expertise-grid-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+}
+
+.expertise-service-card {
+  padding: 3rem 2.5rem;
+  background: var(--color-bg-light);
+  border-radius: 4px;
+  transition: all 0.4s ease;
+  border-top: 4px solid transparent;
+}
+
+.expertise-service-card:hover {
+  background: white;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+  border-top-color: var(--color-primary);
+  transform: translateY(-5px);
+}
+
+.expertise-service-icon {
+  width: 60px;
+  height: 60px;
+  background: white;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+.expertise-service-card h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-black);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.expertise-service-card p {
+  font-size: 0.95rem;
+  color: var(--color-gray-600);
+  line-height: 1.7;
+}

@@ -1,0 +1,70 @@
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+import { Mail, Phone, MapPin } from 'lucide-react';
+import { useSettings } from '../../contexts/SettingsContext';
+import EPHOD_INFO from '../../data/ephod';
+import './Footer.css';
+
+const Footer = () => {
+  const { settings } = useSettings();
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="footer">
+      <div className="container footer-grid">
+
+        {/* BRAND */}
+        <div className="footer-brand">
+          <img src="/LOGO.jpg" alt="EPHOD Consulting" className="footer-logo" />
+          <p className="footer-tagline">
+            {settings.tagline || EPHOD_INFO.tagline}
+          </p>
+          <div className="social-links">
+            {(settings.linkedin_url || EPHOD_INFO.social.linkedin) && (
+              <a href={settings.linkedin_url || EPHOD_INFO.social.linkedin} target="_blank" rel="noreferrer" className="social-icon" aria-label="LinkedIn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+            )}
+          </div>
+        </div>
+
+        {/* NAV */}
+        <div className="footer-nav">
+          <h4 className="footer-title">Navigation</h4>
+          <NavLink to="/qui-sommes-nous" className="footer-link">Qui sommes-nous ?</NavLink>
+          <NavLink to="/nos-services" className="footer-link">Nos Services</NavLink>
+          <NavLink to="/nos-realisations" className="footer-link">Réalisations</NavLink>
+          <NavLink to="/en-cours-de-realisation" className="footer-link">En cours</NavLink>
+          <NavLink to="/offres-d-emploi" className="footer-link">Offres d'emploi</NavLink>
+          <NavLink to="/contact" className="footer-link">Contact</NavLink>
+        </div>
+
+        {/* CONTACT dynamic from settings with EPHOD_INFO fallback */}
+        <div className="footer-contact">
+          <h4 className="footer-title">Contact</h4>
+          <p className="contact-item">
+            <MapPin size={16} /> {settings.address || EPHOD_INFO.offices[0].address}
+          </p>
+          <p className="contact-item">
+            <Phone size={16} /> {settings.phone || EPHOD_INFO.phones[0]}
+          </p>
+          <a href={`mailto:${settings.email || EPHOD_INFO.emails[0]}`} className="contact-item contact-link">
+            <Mail size={16} /> {settings.email || EPHOD_INFO.emails[0]}
+          </a>
+        </div>
+      </div>
+
+      <div className="footer-bottom">
+        <div className="container">
+          <p>&copy; {currentYear} {settings.company_name || EPHOD_INFO.name}. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

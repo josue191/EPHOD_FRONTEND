@@ -1,0 +1,387 @@
+.team-page {
+  padding-top: 80px;
+}
+
+.team-header {
+  padding: 6rem 0 3rem;
+  text-align: center;
+}
+
+.team-intro {
+  font-size: 1.25rem;
+  color: var(--color-gray-600);
+  max-width: 700px;
+  margin: 1.5rem auto 0;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 3rem 2rem;
+}
+
+.consultant-card {
+  position: relative;
+  text-align: center;
+}
+
+.consultant-image-wrapper {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.consultant-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.consultant-card:hover .consultant-image {
+  transform: scale(1.1);
+}
+
+.linkedin-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(139, 29, 52, 0.8); /* Burgundy with opacity */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.consultant-card:hover .linkedin-overlay {
+  opacity: 1;
+}
+
+.consultant-info {
+  margin-top: 1rem;
+}
+
+.consultant-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-black);
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.consultant-role {
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.bg-light {
+  background-color: var(--color-bg-light);
+}
+
+.consultant-bio {
+  font-size: 0.88rem;
+  color: var(--color-gray-600);
+  margin-top: 0.75rem;
+  line-height: 1.6;
+}
+
+.fallback-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-gray-100);
+  height: 100%;
+}
+
+/* ── HERO ─────────────────────────────────────────────────────────────────── */
+.qui-hero {
+  padding-top: 80px;
+  background: var(--color-primary);
+  padding-bottom: 8rem;
+}
+
+.qui-hero-inner {
+  padding-top: 8rem;
+  text-align: center;
+}
+
+.qui-overline {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-accent-gold);
+  margin-bottom: 1.5rem;
+}
+
+.qui-title {
+  color: white !important;
+  margin-bottom: 2rem;
+}
+
+.qui-lead {
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.82);
+  max-width: 860px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* ── MISSION ──────────────────────────────────────────────────────────────── */
+.qui-mission-section {
+  background: white;
+}
+
+.qui-mission-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.qui-section-heading {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: 0.08em;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.qui-section-heading.centered {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.qui-mission-text p {
+  font-size: 1.05rem;
+  color: var(--color-gray-600);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.qui-standards {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.qui-standards li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: rgba(139,29,52,0.07);
+  padding: 0.4rem 0.9rem;
+  border-radius: 2px;
+}
+
+/* ── IDENTITY CARD ─────────────────────────────────────────────────────────── */
+.qui-identity-card {
+  background: var(--color-primary);
+  color: white;
+  padding: 3rem;
+  border-radius: 4px;
+}
+
+.qui-identity-card h3 {
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  color: var(--color-accent-gold);
+  margin-bottom: 2rem;
+}
+
+.qui-identity-dl {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.qui-identity-dl div {
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 1.2rem;
+}
+
+.qui-identity-dl div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.qui-identity-dl dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.qui-identity-dl dd {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: white;
+  margin: 0;
+}
+
+/* ── DOMAINS ──────────────────────────────────────────────────────────────── */
+.domains-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.domain-card {
+  background: white;
+  padding: 2.5rem 2rem;
+  border-radius: 4px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  transition: box-shadow 0.3s ease;
+}
+
+.domain-card:hover {
+  box-shadow: 0 12px 40px rgba(139,29,52,0.12);
+}
+
+.domain-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(139,29,52,0.08);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.domain-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-black);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.domain-desc {
+  font-size: 0.9rem;
+  color: var(--color-gray-600);
+  line-height: 1.7;
+}
+
+/* ── OFFICES ──────────────────────────────────────────────────────────────── */
+.qui-offices-section {
+  background: white;
+}
+
+.offices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.office-card {
+  border-left: 4px solid var(--color-primary);
+  padding: 2rem 2rem 2rem 2.5rem;
+  background: var(--color-bg-light);
+}
+
+.office-city {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--color-accent-gold);
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.office-address {
+  font-size: 0.95rem;
+  color: var(--color-gray-600);
+  line-height: 1.6;
+}
+
+/* ── ASSETS / LOGISTICS ─────────────────────────────────────────────────── */
+.bg-white {
+  background: white;
+}
+
+.assets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.asset-item-card {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.5rem;
+  background: var(--color-bg-light);
+  border-radius: 4px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.asset-item-card:hover {
+  background: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border-bottom-color: var(--color-primary);
+}
+
+.asset-icon-box {
+  width: 48px;
+  height: 48px;
+  background: rgba(139,29,52,0.08);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.asset-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.asset-value-num {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+
+.asset-label-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .domains-grid { grid-template-columns: repeat(2, 1fr); }
+  .offices-grid { grid-template-columns: repeat(2, 1fr); }
+  .qui-mission-grid { grid-template-columns: 1fr; gap: 3rem; }
+}
+
+@media (max-width: 640px) {
+  .domains-grid { grid-template-columns: 1fr; }
+  .offices-grid { grid-template-columns: 1fr; }
+}
