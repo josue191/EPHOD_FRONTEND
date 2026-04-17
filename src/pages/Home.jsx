@@ -3,8 +3,10 @@ import { motion, AnimatePresence, useMotionValue, useMotionTemplate, useTransfor
 import useFetch from '../hooks/useFetch';
 import { homeApi, getStorageUrl } from '../services/api';
 import { Link } from 'react-router-dom';
+import { useSettings } from '../contexts/SettingsContext';
 import * as LucideIcons from 'lucide-react';
 import EPHOD_INFO from '../data/ephod';
+import { ProjectSkeleton } from '../components/UI/Skeleton';
 import './Home.css';
 
 // ─── Logos partenaires locaux (fallback si BDD vide) ────────────────────────
@@ -39,15 +41,31 @@ const LOCAL_PARTNERS = [
 ];
 
 // ─── Composant Grid Partenaires (V2 - Statique & Épuré) ───────────────────────
-const PartnersGrid = () => (
-  <div className="partners-static-grid">
-    {LOCAL_PARTNERS.map((p) => (
-      <div key={p.id} className="partner-grid-item">
-        <img src={p.logo} alt={p.name} className="partner-logo-static" />
-      </div>
-    ))}
-  </div>
-);
+const PartnersGrid = ({ partners = [] }) => {
+  // On combine les partenaires locaux avec ceux du backend pour ne pas vider la section
+  const apiPartners = partners.map(p => ({ ...p, isLocal: false }));
+  const localItems  = LOCAL_PARTNERS.map(p => ({ name: p.name, logo_path: p.logo, isLocal: true }));
+  
+  // On affiche les partenaires de l'API en premier, puis les locaux
+  const allPartners = [...apiPartners, ...localItems];
+
+  return (
+    <div className="partners-static-grid">
+      {allPartners.map((p, idx) => (
+        <div key={p.id || `local-${idx}`} className="partner-grid-item">
+          <img 
+            src={p.isLocal ? p.logo_path : getStorageUrl(p.logo_path)} 
+            alt={p.name} 
+            className="partner-logo-static" 
+            loading="lazy"
+            width="140"
+            height="70"
+          />
+        </div>
+      ))}
+    </div>
+  );
+};
 
 // ─── Composant Typewriter (Technique Silicon Valley) ────────────────────────
 const TypewriterTitle = ({ text }) => {
@@ -59,7 +77,7 @@ const TypewriterTitle = ({ text }) => {
       setDisplayText(text.substring(0, i));
       i++;
       if (i > text.length) clearInterval(interval);
-    }, 50);
+    }, 100);
     return () => clearInterval(interval);
   }, [text]);
 
@@ -110,10 +128,15 @@ const SpotlightCard = ({ children, className }) => {
 
 // ─── Page Home ───────────────────────────────────────────────────────────────
 const Home = () => {
+  const { settings } = useSettings();
   const [currentNewsIndex, setCurrentNewsIndex] = useState(0);
   const { data, loading } = useFetch(homeApi);
 
+  console.log('--- HOME COMPONENT SETTINGS ---', settings);
+
   const newsItems = data?.latestProjects || [];
+  const services  = data?.services || [];
+  const partners  = data?.partners || [];
 
   useEffect(() => {
     if (newsItems.length === 0) return;
@@ -137,12 +160,16 @@ const Home = () => {
     visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } },
   };
 
-  const sentence = EPHOD_INFO.tagline.toUpperCase();
+  const currentTagline = settings.hero_title || EPHOD_INFO.tagline;
+  // Image par défaut si aucune image n'est définie dans le backend
+  const DEFAULT_HERO = 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop';
+  const heroBg = settings.hero_image ? getStorageUrl(settings.hero_image) : DEFAULT_HERO;
   const letterVariants = { hidden: { opacity: 0 }, visible: { opacity: 1 } };
 
-  if (loading) return (
-    <div className="loader-container"><div className="loader" /></div>
-  );
+  // Remove global loader to allow incremental rendering (Hero & Expertise first)
+  // if (loading) return (
+  //   <div className="loader-container"><div className="loader" /></div>
+  // );
 
   return (
     <motion.div
@@ -152,7 +179,10 @@ const Home = () => {
       className="home-page"
     >
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
-      <section className="hero-rmda-photo">
+      <section 
+        className="hero-rmda-photo"
+        style={heroBg ? { backgroundImage: `url(${heroBg})` } : {}}
+      >
         <div className="mesh-gradient-overlay" />
         <div className="container hero-content-rmda">
           <motion.div
@@ -161,7 +191,7 @@ const Home = () => {
             transition={{ duration: 0.8 }}
           >
             <h1 className="hero-headline">
-              <TypewriterTitle text={EPHOD_INFO.tagline.toUpperCase()} />
+              <TypewriterTitle text={currentTagline.toUpperCase()} />
             </h1>
           </motion.div>
 
@@ -181,7 +211,6 @@ const Home = () => {
             className="hero-actions"
             transition={{ delay: 2.2 }}
           >
-            <Link to="/nos-services" className="btn btn-premium-glow">Découvrir notre Expertise</Link>
             <Link to="/contact"      className="btn btn-glass-outline">Lancer un projet</Link>
           </motion.div>
         </div>
@@ -204,23 +233,35 @@ const Home = () => {
           </motion.div>
 
           <div className="expertise-grid-standard">
-            {EPHOD_INFO.domains.slice(0, 4).map((domain, i) => {
-              const IconComp = LucideIcons[domain.icon] || LucideIcons.Activity;
-              return (
-                <SpotlightCard 
-                  key={i}
-                  className="expertise-card-elite"
-                >
+            {services.length > 0 ? (
+              services.slice(0, 6).map((service, i) => (
+                <SpotlightCard key={i} className="expertise-card-elite">
                   <div className="expertise-icon-wrapper-v2">
-                    <IconComp size={32} className="relative z-10" />
+                    {/* Support pour FontAwesome (backend) ou Lucide (fallback) */}
+                    {service.icon_class ? (
+                      <i className={`${service.icon_class} fa-2x relative z-10`} />
+                    ) : (
+                      <LucideIcons.Activity size={32} className="relative z-10" />
+                    )}
                   </div>
-                  <h3 className="expertise-title-v2">{domain.title}</h3>
-                  <p className="expertise-desc-v2">
-                    {domain.description}
-                  </p>
+                  <h3 className="expertise-title-v2">{service.title_fr}</h3>
+                  <p className="expertise-desc-v2">{service.description_fr}</p>
                 </SpotlightCard>
-              );
-            })}
+              ))
+            ) : (
+              EPHOD_INFO.domains.slice(0, 4).map((domain, i) => {
+                const IconComp = LucideIcons[domain.icon] || LucideIcons.Activity;
+                return (
+                  <SpotlightCard key={i} className="expertise-card-elite">
+                    <div className="expertise-icon-wrapper-v2">
+                      <IconComp size={32} className="relative z-10" />
+                    </div>
+                    <h3 className="expertise-title-v2">{domain.title}</h3>
+                    <p className="expertise-desc-v2">{domain.description}</p>
+                  </SpotlightCard>
+                );
+              })
+            )}
           </div>
 
           <div className="view-all-services">
@@ -246,7 +287,17 @@ const Home = () => {
           <div className="news-right">
             <div className="featured-news-card">
               <AnimatePresence mode="wait">
-                {newsItems.length > 0 ? (
+                {loading ? (
+                  <motion.div
+                    key="skeleton"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="slider-item"
+                  >
+                    <ProjectSkeleton />
+                  </motion.div>
+                ) : newsItems.length > 0 ? (
                   <motion.div
                     key={newsItems[currentNewsIndex].id}
                     initial={{ opacity: 0, scale: 1.06 }}
@@ -260,13 +311,14 @@ const Home = () => {
                       src={getStorageUrl(newsItems[currentNewsIndex].image_path)}
                       alt={newsItems[currentNewsIndex].title_fr}
                       className="news-image"
+                      loading="lazy"
                     />
                     <div className="news-card-content">
                       <h3>{newsItems[currentNewsIndex].title_fr}</h3>
                       <p>
                         {newsItems[currentNewsIndex].description_fr
-                          ?.replace(/<[^>]*>/g, '')
-                          .substring(0, 150)}...
+                           ?.replace(/<[^>]*>/g, '')
+                           .substring(0, 150)}...
                       </p>
                       <Link to="/nos-realisations" className="btn btn-glass-outline" style={{ display: 'inline-flex', marginTop: '1rem' }}>
                         En savoir plus
@@ -336,7 +388,7 @@ const Home = () => {
             Des organisations internationales, ONG et institutions qui nous accordent leur confiance.
           </p>
         </div>
-        <PartnersGrid />
+        <PartnersGrid partners={partners} />
       </section>
 
     </motion.div>

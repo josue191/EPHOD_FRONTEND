@@ -15,7 +15,9 @@ const Footer = () => {
 
         {/* BRAND */}
         <div className="footer-brand">
-          <img src="/LOGO.jpg" alt="EPHOD Consulting" className="footer-logo" />
+          <NavLink to="/" className="footer-logo-link">
+            <img src="/logo.png" alt="EPHOD" className="footer-logo" />
+          </NavLink>
           <p className="footer-tagline">
             {settings.tagline || EPHOD_INFO.tagline}
           </p>

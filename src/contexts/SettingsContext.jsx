@@ -17,8 +17,15 @@ export const SettingsProvider = ({ children }) => {
 
   useEffect(() => {
     settingsApi()
-      .then((res) => setSettings(normalize(res.data)))
-      .catch(() => {})
+      .then((res) => {
+        console.log('--- SETTINGS FROM API ---', res.data);
+        const normalized = normalize(res.data);
+        console.log('--- NORMALIZED SETTINGS ---', normalized);
+        setSettings(normalized);
+      })
+      .catch((err) => {
+        console.error('--- SETTINGS FETCH ERROR ---', err);
+      })
       .finally(() => setLoadingSettings(false));
   }, []);
 

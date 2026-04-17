@@ -12,7 +12,7 @@ export const EPHOD_INFO = {
   inpp:    '166976',
   ungm:    '1175536',
 
-  tagline: 'Conception, Accompagnement et Évaluation de Projets à Impact',
+  tagline: 'EXPERTISE EN PLANIFICATION HUMANITAIRE ET OPERATIONNALISATION DU DEVELOPPEMENT',
 
   description:
     "EPHOD Consulting est un cabinet de consultance congolais spécialisé dans l'évaluation indépendante, " +
