@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useMotionValue, useMotionTemplate } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useMotionTemplate, useTransform, useSpring } from 'framer-motion';
 import useFetch from '../hooks/useFetch';
 import { homeApi, getStorageUrl } from '../services/api';
 import { Link } from 'react-router-dom';
@@ -38,31 +38,58 @@ const LOCAL_PARTNERS = [
   { id: 'christian',    name: 'Christian Aid',                logo: christianAid },
 ];
 
-// Duplique pour le défilement infini
-const MARQUEE_PARTNERS = [...LOCAL_PARTNERS, ...LOCAL_PARTNERS];
-
-// ─── Composant Marquee Partenaires ───────────────────────────────────────────
-const PartnersMarquee = () => (
-  <div className="marquee-wrapper" aria-label="Nos partenaires">
-    <div className="marquee-track">
-      {MARQUEE_PARTNERS.map((p, i) => (
-        <div key={`${p.id}-${i}`} className="marquee-item">
-          <img src={p.logo} alt={p.name} className="partner-logo" />
-        </div>
-      ))}
-    </div>
+// ─── Composant Grid Partenaires (V2 - Statique & Épuré) ───────────────────────
+const PartnersGrid = () => (
+  <div className="partners-static-grid">
+    {LOCAL_PARTNERS.map((p) => (
+      <div key={p.id} className="partner-grid-item">
+        <img src={p.logo} alt={p.name} className="partner-logo-static" />
+      </div>
+    ))}
   </div>
 );
 
-// ─── Composant SpotlightCard (Silicon Valley Micro-interaction) ─────────────
+// ─── Composant Typewriter (Technique Silicon Valley) ────────────────────────
+const TypewriterTitle = ({ text }) => {
+  const [displayText, setDisplayText] = useState("");
+  
+  useEffect(() => {
+    let i = 0;
+    const interval = setInterval(() => {
+      setDisplayText(text.substring(0, i));
+      i++;
+      if (i > text.length) clearInterval(interval);
+    }, 50);
+    return () => clearInterval(interval);
+  }, [text]);
+
+  return (
+    <span className="typewriter-text">
+      {displayText}
+      <motion.span 
+        animate={{ opacity: [1, 0] }}
+        transition={{ duration: 0.8, repeat: Infinity }}
+        className="cursor"
+      >
+        |
+      </motion.span>
+    </span>
+  );
+};
+
+// ─── Composant SpotlightCard (Expertise V2 - Épuré) ────────────────
 const SpotlightCard = ({ children, className }) => {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  function handleMouseMove({ currentTarget, clientX, clientY }) {
-    let { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
+  // Smooth springs for spotlight tracking
+  const spotlightX = useSpring(mouseX, { stiffness: 200, damping: 25 });
+  const spotlightY = useSpring(mouseY, { stiffness: 200, damping: 25 });
+
+  function handleMouseMove(e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
   }
 
   return (
@@ -73,19 +100,10 @@ const SpotlightCard = ({ children, className }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
     >
-      <motion.div
-        className="spotlight-layer"
-        style={{
-          background: useMotionTemplate`
-            radial-gradient(
-              650px circle at ${mouseX}px ${mouseY}px,
-              rgba(168, 28, 58, 0.1),
-              transparent 80%
-            )
-          `,
-        }}
-      />
-      {children}
+      {/* Content wrapper */}
+      <div className="relative z-10">
+        {children}
+      </div>
     </motion.div>
   );
 };
@@ -137,42 +155,34 @@ const Home = () => {
       <section className="hero-rmda-photo">
         <div className="mesh-gradient-overlay" />
         <div className="container hero-content-rmda">
-          <motion.h1
-            className="hero-headline"
-            initial="hidden"
-            animate="visible"
-            transition={{ staggerChildren: 0.05, delayChildren: 0.4 }}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
           >
-            {sentence.split("").map((char, index) => (
-              <motion.span
-                key={index}
-                variants={{
-                  hidden: { opacity: 0, y: 10, filter: 'blur(10px)' },
-                  visible: { opacity: 1, y: 0, filter: 'blur(0px)' }
-                }}
-                transition={{
-                  duration: 0.8,
-                  ease: [0.16, 1, 0.3, 1]
-                }}
-              >
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
-          </motion.h1>
+            <h1 className="hero-headline">
+              <TypewriterTitle text={EPHOD_INFO.tagline.toUpperCase()} />
+            </h1>
+          </motion.div>
 
           <motion.div 
             variants={itemVariants} 
             className="hero-description-rmda"
-            transition={{ delay: 0.8, duration: 1.2 }}
+            transition={{ delay: 2, duration: 1.2 }}
           >
             <p>
-              {EPHOD_INFO.tagline}
+              Leader de la consultante stratégique et technique en{' '}
+              <span className="text-highlight">République Démocratique du Congo</span>.
             </p>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="hero-actions">
-            <Link to="/nos-services" className="btn btn-primary-burgundy">Nos Services →</Link>
-            <Link to="/contact"      className="btn btn-outline-white">Nous contacter</Link>
+          <motion.div 
+            variants={itemVariants} 
+            className="hero-actions"
+            transition={{ delay: 2.2 }}
+          >
+            <Link to="/nos-services" className="btn btn-premium-glow">Découvrir notre Expertise</Link>
+            <Link to="/contact"      className="btn btn-glass-outline">Lancer un projet</Link>
           </motion.div>
         </div>
       </section>
@@ -201,11 +211,13 @@ const Home = () => {
                   key={i}
                   className="expertise-card-elite"
                 >
-                  <div className="expertise-icon-home">
-                    <IconComp size={32} />
+                  <div className="expertise-icon-wrapper-v2">
+                    <IconComp size={32} className="relative z-10" />
                   </div>
-                  <h3>{domain.title}</h3>
-                  <p>{domain.description.substring(0, 100)}...</p>
+                  <h3 className="expertise-title-v2">{domain.title}</h3>
+                  <p className="expertise-desc-v2">
+                    {domain.description}
+                  </p>
                 </SpotlightCard>
               );
             })}
@@ -256,7 +268,7 @@ const Home = () => {
                           ?.replace(/<[^>]*>/g, '')
                           .substring(0, 150)}...
                       </p>
-                      <Link to="/nos-realisations" className="btn btn-teal-solid">
+                      <Link to="/nos-realisations" className="btn btn-glass-outline" style={{ display: 'inline-flex', marginTop: '1rem' }}>
                         En savoir plus
                       </Link>
                     </div>
@@ -318,13 +330,13 @@ const Home = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            ILS NOUS FONT CONFIANCE
+            PARTENAIRES ET COLLABORATEURS
           </motion.h2>
           <p className="partners-subtitle">
             Des organisations internationales, ONG et institutions qui nous accordent leur confiance.
           </p>
         </div>
-        <PartnersMarquee />
+        <PartnersGrid />
       </section>
 
     </motion.div>

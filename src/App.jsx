@@ -16,12 +16,14 @@ import OffresEmploi from './pages/OffresEmploi';
 import Contact from './pages/Contact';
 import BackToTop from './components/UI/BackToTop';
 import Breadcrumbs from './components/UI/Breadcrumbs';
+import CustomCursor from './components/UI/CustomCursor';
 
 function App() {
   return (
     <HelmetProvider>
       <Router>
         <div className="app-wrapper">
+          <CustomCursor />
           <Navbar />
           <main>
             <Breadcrumbs />
