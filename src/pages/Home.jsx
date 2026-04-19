@@ -9,35 +9,20 @@ import EPHOD_INFO from '../data/ephod';
 import { ProjectSkeleton } from '../components/UI/Skeleton';
 import './Home.css';
 
-// ─── Logos partenaires locaux (fallback si BDD vide) ────────────────────────
-import benevolencia from '../assets/BENEVOLENCIA GRAND LAC.png';
-import follereau    from '../assets/FONDATION FOLLEREAU.png';
-import ghovodi      from '../assets/GHOVODIasbl.png';
-import jrs          from '../assets/JRS.png';
-import mercyCorps   from '../assets/MERCY CORPS.png';
-import odh          from '../assets/ODH.png';
-import pariss       from '../assets/PARISS.png';
-import racoj        from '../assets/RACOJ NORD-KIVU.png';
-import saveChildren from '../assets/SAVE THE CHILDREN.png';
-import unhcr        from '../assets/UNHCR.png';
-import unicef       from '../assets/UNICEF.png';
-import umoja        from '../assets/Umoja in action.png';
-import christianAid from '../assets/christian aid.png';
-
 const LOCAL_PARTNERS = [
-  { id: 'benevolencia', name: 'Bénévolencia Grand Lac',      logo: benevolencia },
-  { id: 'follereau',    name: 'Fondation Follereau',          logo: follereau },
-  { id: 'ghovodi',      name: 'GHOVODI ASBL',                 logo: ghovodi },
-  { id: 'jrs',          name: 'JRS',                          logo: jrs },
-  { id: 'mercy',        name: 'Mercy Corps',                  logo: mercyCorps },
-  { id: 'odh',          name: 'ODH',                          logo: odh },
-  { id: 'pariss',       name: 'PARISS',                       logo: pariss },
-  { id: 'racoj',        name: 'RACOJ Nord-Kivu',              logo: racoj },
-  { id: 'save',         name: 'Save The Children',            logo: saveChildren },
-  { id: 'unhcr',        name: 'UNHCR',                        logo: unhcr },
-  { id: 'unicef',       name: 'UNICEF',                       logo: unicef },
-  { id: 'umoja',        name: 'Umoja In Action',              logo: umoja },
-  { id: 'christian',    name: 'Christian Aid',                logo: christianAid },
+  { id: 'benevolencia', name: 'Bénévolencia Grand Lac',      logo: '/assets/logos/BENEVOLENCIA_GRAND_LAC.png' },
+  { id: 'follereau',    name: 'Fondation Follereau',          logo: '/assets/logos/FONDATION_FOLLEREAU.png' },
+  { id: 'ghovodi',      name: 'GHOVODI ASBL',                 logo: '/assets/logos/GHOVODIasbl.png' },
+  { id: 'jrs',          name: 'JRS',                          logo: '/assets/logos/JRS.png' },
+  { id: 'mercy',        name: 'Mercy Corps',                  logo: '/assets/logos/MERCY_CORPS.png' },
+  { id: 'odh',          name: 'ODH',                          logo: '/assets/logos/ODH.png' },
+  { id: 'pariss',       name: 'PARISS',                       logo: '/assets/logos/PARISS.png' },
+  { id: 'racoj',        name: 'RACOJ Nord-Kivu',              logo: '/assets/logos/RACOJ_NORD-KIVU.png' },
+  { id: 'save',         name: 'Save The Children',            logo: '/assets/logos/SAVE_THE_CHILDREN.png' },
+  { id: 'unhcr',        name: 'UNHCR',                        logo: '/assets/logos/UNHCR.png' },
+  { id: 'unicef',       name: 'UNICEF',                       logo: '/assets/logos/UNICEF.png' },
+  { id: 'umoja',        name: 'Umoja In Action',              logo: '/assets/logos/Umoja_in_action.png' },
+  { id: 'christian',    name: 'Christian Aid',                logo: '/assets/logos/christian_aid.png' },
 ];
 
 // ─── Composant Grid Partenaires (V2 - Statique & Épuré) ───────────────────────
@@ -299,7 +284,7 @@ const Home = () => {
                   </motion.div>
                 ) : newsItems.length > 0 ? (
                   <motion.div
-                    key={newsItems[currentNewsIndex].id}
+                    key={newsItems[currentNewsIndex]?.id || currentNewsIndex}
                     initial={{ opacity: 0, scale: 1.06 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, filter: 'blur(8px)' }}
@@ -308,15 +293,15 @@ const Home = () => {
                   >
                     <div className="news-image-overlay" />
                     <img
-                      src={getStorageUrl(newsItems[currentNewsIndex].image_path)}
-                      alt={newsItems[currentNewsIndex].title_fr}
+                      src={getStorageUrl(newsItems[currentNewsIndex]?.image_path)}
+                      alt={newsItems[currentNewsIndex]?.title_fr || 'Actualité'}
                       className="news-image"
                       loading="lazy"
                     />
                     <div className="news-card-content">
-                      <h3>{newsItems[currentNewsIndex].title_fr}</h3>
+                      <h3>{newsItems[currentNewsIndex]?.title_fr}</h3>
                       <p>
-                        {newsItems[currentNewsIndex].description_fr
+                        {newsItems[currentNewsIndex]?.description_fr
                            ?.replace(/<[^>]*>/g, '')
                            .substring(0, 150)}...
                       </p>

@@ -7,6 +7,7 @@ import './styles/theme.css';
 // Components
 import Navbar from './components/Layout/Navbar';
 import Footer from './components/Layout/Footer';
+import ErrorBoundary from './components/UI/ErrorBoundary';
 
 // Pages
 // Pages - Lazy Loaded
@@ -17,7 +18,6 @@ const Realisations   = lazy(() => import('./pages/Realisations'));
 const OffresEmploi   = lazy(() => import('./pages/OffresEmploi'));
 const Contact        = lazy(() => import('./pages/Contact'));
 import BackToTop from './components/UI/BackToTop';
-import Breadcrumbs from './components/UI/Breadcrumbs';
 import CustomCursor from './components/UI/CustomCursor';
 
 function App() {
@@ -28,19 +28,19 @@ function App() {
           <CustomCursor />
           <Navbar />
           <main>
-            <Breadcrumbs />
             <AnimatePresence mode="wait">
-              <Suspense fallback={<div className="loader-container"><div className="loader" /></div>}>
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/qui-sommes-nous" element={<QuiSommesNous />} />
-                  <Route path="/nos-services" element={<Services />} />
-                  <Route path="/nos-realisations" element={<Realisations initialTab="COMPLETED" />} />
-                  <Route path="/en-cours-de-realisation" element={<Realisations initialTab="ONGOING" />} />
-                  <Route path="/offres-d-emploi" element={<OffresEmploi />} />
-                  <Route path="/contact" element={<Contact />} />
-                </Routes>
-              </Suspense>
+              <ErrorBoundary>
+                <Suspense fallback={<div className="loader-container"><div className="loader" /></div>}>
+                  <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/qui-sommes-nous" element={<QuiSommesNous />} />
+                    <Route path="/nos-services" element={<Services />} />
+                    <Route path="/nos-realisations" element={<Realisations initialTab="COMPLETED" />} />
+                    <Route path="/offres-d-emploi" element={<OffresEmploi />} />
+                    <Route path="/contact" element={<Contact />} />
+                  </Routes>
+                </Suspense>
+              </ErrorBoundary>
             </AnimatePresence>
           </main>
           <Footer />

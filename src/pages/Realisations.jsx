@@ -13,7 +13,6 @@ const statusLabel = {
 const ProjectCard = ({ project }) => (
   <motion.div
     className="project-card"
-    whileHover={{ y: -6 }}
     initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
@@ -124,7 +123,6 @@ const Realisations = ({ initialTab = 'COMPLETED' }) => {
                 className="featured-card"
                 variants={itemVariants}
                 viewport={{ once: true }}
-                whileHover={{ scale: 1.01 }}
               >
                 <div className="featured-card-content">
                   <div className="featured-badge">Projet Clé</div>

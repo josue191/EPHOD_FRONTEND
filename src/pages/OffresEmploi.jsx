@@ -54,7 +54,7 @@ const OffresEmploi = () => {
           <div className="jobs-list">
             {loading ? (
               [...Array(3)].map((_, i) => (
-                <div key={i} className="job-card-skeleton" style={{ padding: '2rem', background: 'white', borderRadius: '4px', marginBottom: '1.5rem' }}>
+                <div key={i} className="job-card-skeleton">
                   <Skeleton width="40%" height="2rem" className="mb-1" />
                   <div style={{ display: 'flex', gap: '1rem' }}>
                     <Skeleton width="100px" height="1rem" />
@@ -69,7 +69,7 @@ const OffresEmploi = () => {
                   key={job.id}
                   className="job-card"
                   variants={itemVariants}
-                  whileHover={{ x: 8 }}
+                  viewport={{ once: true }}
                 >
                   <div className="job-main">
                     <h3 className="job-title">{job.position_fr}</h3>

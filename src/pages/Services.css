@@ -3,28 +3,29 @@
 }
 
 .services-header {
-  padding: 6rem 0 3rem;
-  text-align: left;
+  padding: 3rem 0 1.5rem;
+  text-align: center;
 }
 
 .services-intro {
   font-size: 1.5rem;
   color: var(--color-gray-600);
   max-width: 800px;
-  margin-top: 2rem;
+  margin: 2rem auto 0;
   line-height: 1.4;
+  text-align: center;
 }
 
 .services-list {
   display: flex;
   flex-direction: column;
-  gap: 8rem;
+  gap: 4rem;
 }
 
 .service-item {
   display: flex;
   align-items: center;
-  gap: 6rem;
+  gap: 3rem;
 }
 
 .service-item.reverse {
@@ -43,7 +44,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-burgundy);
+  background: white;
+  color: var(--color-primary);
+  transition: all 0.4s ease;
+}
+
+.service-item:hover .icon-container {
+  background: var(--color-primary);
   color: white;
 }
 
@@ -104,16 +111,17 @@
   color: var(--color-primary);
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  text-align: center;
 }
 
 .expertise-details-section {
   background: white;
-  padding: 8rem 0;
+  padding: 4rem 0;
 }
 
 .expertise-header-box {
   text-align: center;
-  margin-bottom: 5rem;
+  margin-bottom: 2.5rem;
 }
 
 .expertise-lead {
@@ -156,6 +164,12 @@
   border-radius: 4px;
   margin-bottom: 2rem;
   box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  transition: all 0.4s ease;
+}
+
+.expertise-service-card:hover .expertise-service-icon {
+  background: var(--color-primary);
+  color: white;
 }
 
 .expertise-service-card h3 {
@@ -167,8 +181,18 @@
   text-transform: uppercase;
 }
 
-.expertise-service-card p {
+.expertise-service-card p,
+.service-description-small {
   font-size: 0.95rem;
   color: var(--color-gray-600);
   line-height: 1.7;
+}
+
+.service-description-small ul {
+  padding-left: 1.5rem;
+  margin-top: 1rem;
+}
+
+.service-description-small li {
+  margin-bottom: 0.5rem;
 }

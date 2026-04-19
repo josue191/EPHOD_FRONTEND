@@ -70,7 +70,9 @@ const Contact = () => {
           {/* Infos de contact réelles (3 bureaux) */}
           <motion.div className="contact-info-grid" variants={itemVariants}>
             <div className="contact-info-item offices-list-contact">
-              <MapPin size={24} className="info-icon" />
+              <div className="icon-circle">
+                <MapPin size={24} className="info-icon" />
+              </div>
               <div>
                 <h4>Nos Bureaux</h4>
                 {EPHOD_INFO.offices.map((office, idx) => (
@@ -81,7 +83,9 @@ const Contact = () => {
               </div>
             </div>
             <div className="contact-info-item">
-              <Phone size={24} className="info-icon" />
+              <div className="icon-circle">
+                <Phone size={24} className="info-icon" />
+              </div>
               <div>
                 <h4>Téléphone</h4>
                 {EPHOD_INFO.phones.map((p, idx) => (
@@ -90,7 +94,9 @@ const Contact = () => {
               </div>
             </div>
             <div className="contact-info-item">
-              <Mail size={24} className="info-icon" />
+              <div className="icon-circle">
+                <Mail size={24} className="info-icon" />
+              </div>
               <div>
                 <h4>Email</h4>
                 {EPHOD_INFO.emails.map((e, idx) => (

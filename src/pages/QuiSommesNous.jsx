@@ -4,7 +4,7 @@ import useFetch from '../hooks/useFetch';
 import { useSettings } from '../contexts/SettingsContext';
 import { teamApi, getStorageUrl } from '../services/api';
 import EPHOD_INFO from '../data/ephod';
-import { User, CheckCircle, Shield, Target, Briefcase, Building2, Globe2, MapPin, Truck, Laptop, Smartphone, Radio, Navigation } from 'lucide-react';
+import { User, CheckCircle, Shield, Target, Briefcase, Building2, Globe2, MapPin, Truck, Laptop, Smartphone, Radio, Navigation, Star, Scale, Zap, Fingerprint } from 'lucide-react';
 import Skeleton from '../components/UI/Skeleton';
 import './QuiSommesNous.css';
 
@@ -22,16 +22,11 @@ const QuiSommesNous = () => {
   const { settings, loadingSettings } = useSettings();
 
   // Données dynamiques depuis le backend (avec fallbacks)
-  const description = settings.about_description || "EPHOD Consulting est un cabinet de consultance spécialisé dans l'évaluation indépendante et l'appui stratégique.";
-  const mission     = settings.about_mission || "Accompagner nos partenaires avec rigueur et indépendance analytique.";
+  const description = settings.about_description || EPHOD_INFO.description;
+  const mission     = settings.about_mission || EPHOD_INFO.mission;
+  const fullContent = `${description} ${mission}`;
   
-  const legalInfo = [
-    { label: 'RCCM', value: settings.legal_rccm || '-' },
-    { label: 'ID National', value: settings.legal_id_nat || '-' },
-    { label: 'ID Fiscal', value: settings.legal_id_fisc || '-' },
-    { label: 'INPP', value: settings.legal_inpp || '-' },
-    { label: 'UNGM', value: settings.legal_ungm || '-' },
-  ];
+
 
   return (
     <motion.div
@@ -44,9 +39,7 @@ const QuiSommesNous = () => {
       <section className="about-hero">
         <div className="container overflow-hidden">
           <motion.div variants={itemVariants} className="about-hero-content">
-            <span className="overline-gold">INSTITUTIONNEL</span>
             <h1 className="h1-display">ARCHITECTES DE LA <br/><span className="text-outline">REDEVABILITÉ</span></h1>
-            <p className="p-hero-large">{description}</p>
           </motion.div>
         </div>
         <div className="hero-scroll-indicator">
@@ -57,12 +50,18 @@ const QuiSommesNous = () => {
       {/* ── CORE IDENTITY (MISSION & VISION) ─────────────────────────────── */}
       <section className="section bg-white border-y border-gray-100">
         <div className="container grid-two-cols">
-          <motion.div variants={itemVariants} className="identity-block pr-8 border-r border-gray-50">
+          <motion.div 
+            initial={{ opacity: 0, x: -100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+            className="identity-block pr-8 border-r border-gray-50"
+          >
             <div className="icon-badge">
               <Target size={20} />
             </div>
             <h2 className="h2-subtitle">NOTRE MISSION</h2>
-            <p className="p-classic">{mission}</p>
+            <p className="p-classic">{fullContent}</p>
             <div className="certifications-list">
               {['OCDE-CAD', 'ANALP', 'CHS', 'UNGM'].map(cert => (
                 <span key={cert} className="cert-tag">{cert}</span>
@@ -70,105 +69,69 @@ const QuiSommesNous = () => {
             </div>
           </motion.div>
           
-          <motion.div variants={itemVariants} className="legal-identity-card">
-            <h3 className="h3-mono">IDENTIFICATION LÉGALE</h3>
-            <div className="legal-grid">
-              {legalInfo.map((info, idx) => (
-                <div key={idx} className="legal-item">
-                  <span className="legal-label">{info.label}</span>
-                  <span className="legal-value">{info.value}</span>
-                </div>
-              ))}
-            </div>
+          <motion.div 
+            initial={{ opacity: 0, x: 100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+            className="about-team-photo-wrapper"
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" 
+              alt="L'équipe EPHOD Consulting" 
+              className="about-team-photo"
+            />
           </motion.div>
         </div>
       </section>
 
-      {/* ── DOMAINES D'EXPERTISE (DESIGN ARCHITECTURAL) ──────────────────── */}
-      <section className="section expertise-section">
-        <div className="container">
-          <div className="section-header-left">
-            <span className="overline-red">COMPÉTENCES</span>
-            <h2 className="h2-standard">Domaines <span className="text-thin">d'Expertise</span></h2>
-          </div>
-          
-          <div className="expertise-grid-modern">
-            {[
-              { icon: Globe2, title: 'Études & Évaluations', desc: 'Analyses multisectorielles et diagnostics organisationnels.' },
-              { icon: Shield, title: 'Protection & Genre', desc: 'Intégration des dimensions transversales et redevabilité.' },
-              { icon: Briefcase, title: 'Suivi & Évaluation (MEAL)', desc: 'Conception de systèmes MEAL et cadres logiques.' },
-              { icon: Building2, title: 'Appui Stratégique', desc: 'Accompagnement institutionnel et renforcement de capacités.' }
-            ].map((item, i) => (
-              <motion.div 
-                key={i} 
-                variants={itemVariants}
-                viewport={{ once: true }}
-                className="expertise-card-minimal"
-              >
-                <item.icon size={24} className="card-icon" />
-                <h3 className="card-title">{item.title}</h3>
-                <p className="card-desc text-gray-500">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-      {/* ── NOS BUREAUX (REINTEGRATION) ───────────────────────────────────── */}
-      <section className="section bg-white border-t border-gray-100">
-        <div className="container">
-          <div className="section-header-left">
-            <span className="overline-gold">DÉPLOIEMENT</span>
-            <h2 className="h2-standard">Nos Points <span className="text-thin">de Présence</span></h2>
-          </div>
-          
-          <div className="offices-grid-premium">
-            {EPHOD_INFO.offices.map((office, idx) => (
-              <motion.div 
-                key={idx} 
-                variants={itemVariants}
-                className="office-card-architect"
-              >
-                <div className="office-header">
-                  <MapPin size={24} className="text-red" />
-                  <h3 className="office-city">{office.city}</h3>
-                </div>
-                <p className="office-address">{office.address}</p>
-                <div className="office-line"></div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* ── MOYENS LOGISTIQUES (REINTEGRATION) ────────────────────────────── */}
-      <section className="section section-assets-fade">
+
+
+      {/* ── NOS PRINCIPES (VALEURS) ───────────────────────────────────────── */}
+      <section className="section bg-light border-y border-gray-100">
         <div className="container">
-          <div className="section-header-left">
-            <span className="overline-red">INFRASTRUCTURE</span>
-            <h2 className="h2-standard">Moyens <span className="text-thin">Logistiques & Techniques</span></h2>
+          <div className="section-header-center">
+            <span className="overline-red">NOS PRINCIPES</span>
+            <h2 className="h2-standard">Les Valeurs <span className="text-thin">qui nous guident</span></h2>
+            <p className="p-hero-large text-gray-600 mt-4 mx-auto" style={{ maxWidth: '800px' }}>
+              Chaque décision que nous prenons est guidée par ces quatre piliers fondamentaux qui définissent notre approche et garantissent l'excellence de nos services.
+            </p>
           </div>
           
-          <div className="assets-technical-grid">
+          <div className="principles-grid-modern">
             {[
-              { label: 'Véhicules 4x4', value: '01', icon: Truck },
-              { label: 'Motos tout-terrain', value: '03', icon: Navigation },
-              { label: 'Ordinateurs Portables', value: '08', icon: Laptop },
-              { label: 'Tablettes (Collecte)', value: '40', icon: Smartphone },
-              { label: 'GPS Haute Précision', value: '03', icon: Navigation },
-              { label: 'Matériel Audiovisuel', value: '04', icon: Radio }
-            ].map((asset, i) => (
+              { 
+                icon: Shield, 
+                title: 'Intégrité', 
+                desc: 'Une éthique irréprochable et une transparence totale dans toutes nos interventions.' 
+              },
+              { 
+                icon: Star, 
+                title: 'Excellence', 
+                desc: 'La quête permanente de la qualité supérieure et de la précision analytique.' 
+              },
+              { 
+                icon: Scale, 
+                title: 'Indépendance', 
+                desc: 'Des évaluations objectives et impartiales pour une redevabilité réelle envers les bénéficiaires.' 
+              },
+              { 
+                icon: Zap, 
+                title: 'Performance', 
+                desc: 'Des recommandations stratégiques orientées vers l\'impact et l\'amélioration durable.' 
+              }
+            ].map((principle, i) => (
               <motion.div 
                 key={i}
                 variants={itemVariants}
-                className="asset-mini-card"
+                className="principle-card-architect"
               >
-                <div className="asset-icon-box">
-                  <asset.icon size={18} />
+                <div className="principle-icon-box">
+                  <principle.icon size={32} strokeWidth={1.5} />
                 </div>
-                <div className="asset-info">
-                  <span className="asset-value">{asset.value}</span>
-                  <span className="asset-label">{asset.label}</span>
-                </div>
+                <h3 className="principle-title">{principle.title}</h3>
+                <p className="principle-desc">{principle.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -176,11 +139,10 @@ const QuiSommesNous = () => {
       </section>
 
       {/* ── NOTRE ÉQUIPE ─────────────────────────────────────────────────── */}
-      <section className="section bg-black text-white team-section-dark">
+      <section className="section bg-white team-section-light">
         <div className="container">
-          <div className="text-center mb-16">
-            <span className="overline-gold">LEADERSHIP</span>
-            <h2 className="h2-display text-white">L'Excellence <span className="text-red">Humaine</span></h2>
+          <div className="section-header-center">
+            <span className="overline-gold">NOTRE ÉQUIPE</span>
           </div>
 
           <div className="team-grid-architectural">

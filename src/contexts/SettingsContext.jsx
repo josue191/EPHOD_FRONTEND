@@ -8,8 +8,10 @@ export const useSettings = () => useContext(SettingsContext);
 /**
  * Transforme le tableau [{key,value}] en objet {key: value}
  */
-const normalize = (arr = []) =>
-  arr.reduce((acc, s) => ({ ...acc, [s.key]: s.value }), {});
+const normalize = (arr = []) => {
+  if (!Array.isArray(arr)) return {};
+  return arr.reduce((acc, s) => ({ ...acc, [s.key]: s.value }), {});
+};
 
 export const SettingsProvider = ({ children }) => {
   const [settings, setSettings] = useState({});

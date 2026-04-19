@@ -24,7 +24,6 @@ const Navbar = () => {
     { name: 'QUI SOMMES-NOUS',  path: '/qui-sommes-nous' },
     { name: 'NOS SERVICES',     path: '/nos-services' },
     { name: 'NOS RÉALISATIONS', path: '/nos-realisations' },
-    { name: 'EN COURS',         path: '/en-cours-de-realisation' },
     { name: "OFFRE D'EMPLOI",   path: '/offres-d-emploi' },
     { name: 'CONTACT',          path: '/contact' },
   ];

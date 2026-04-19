@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:8000';
+// L'URL de l'API s'adaptera automatiquement : sur Vercel ce sera l'URL de production, en local ce sera localhost.
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 const STORAGE_BASE_URL = `${API_BASE_URL}/storage`;
 
 const api = axios.create({
