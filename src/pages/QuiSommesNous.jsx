@@ -6,6 +6,8 @@ import { teamApi, getStorageUrl } from '../services/api';
 import EPHOD_INFO from '../data/ephod';
 import { User, CheckCircle, Shield, Target, Briefcase, Building2, Globe2, MapPin, Truck, Laptop, Smartphone, Radio, Navigation, Star, Scale, Zap, Fingerprint } from 'lucide-react';
 import Skeleton from '../components/UI/Skeleton';
+import { useLanguage } from '../contexts/LanguageContext';
+import translations from '../data/translations';
 import './QuiSommesNous.css';
 
 const containerVariants = {
@@ -18,12 +20,19 @@ const itemVariants = {
 };
 
 const QuiSommesNous = () => {
+  const { language, t } = useLanguage();
   const { data, loading } = useFetch(teamApi);
   const { settings, loadingSettings } = useSettings();
 
-  // Données dynamiques depuis le backend (avec fallbacks)
-  const description = settings.about_description || EPHOD_INFO.description;
-  const mission     = settings.about_mission || EPHOD_INFO.mission;
+  // Données dynamiques depuis le backend (avec fallbacks bilingues)
+  const description = language === 'en' 
+    ? (settings.about_description_en || settings.about_description || EPHOD_INFO.description_en || EPHOD_INFO.description)
+    : (settings.about_description || EPHOD_INFO.description);
+
+  const mission = language === 'en'
+    ? (settings.about_mission_en || settings.about_mission || EPHOD_INFO.mission_en || EPHOD_INFO.mission)
+    : (settings.about_mission || EPHOD_INFO.mission);
+
   const fullContent = `${description} ${mission}`;
   
 
@@ -39,7 +48,10 @@ const QuiSommesNous = () => {
       <section className="about-hero">
         <div className="container overflow-hidden">
           <motion.div variants={itemVariants} className="about-hero-content">
-            <h1 className="h1-display">ARCHITECTES DE LA <br/><span className="text-outline">REDEVABILITÉ</span></h1>
+            <h1 className="h1-display">
+              {t(translations, 'about_hero_title_1')} <br/>
+              <span className="text-outline">{t(translations, 'about_hero_title_2')}</span>
+            </h1>
           </motion.div>
         </div>
         <div className="hero-scroll-indicator">
@@ -60,7 +72,7 @@ const QuiSommesNous = () => {
             <div className="icon-badge">
               <Target size={20} />
             </div>
-            <h2 className="h2-subtitle">NOTRE MISSION</h2>
+            <h2 className="h2-subtitle">{t(translations, 'about_mission_title')}</h2>
             <p className="p-classic">{fullContent}</p>
             <div className="certifications-list">
               {['OCDE-CAD', 'ANALP', 'CHS', 'UNGM'].map(cert => (
@@ -92,10 +104,13 @@ const QuiSommesNous = () => {
       <section className="section bg-light border-y border-gray-100">
         <div className="container">
           <div className="section-header-center">
-            <span className="overline-red">NOS PRINCIPES</span>
-            <h2 className="h2-standard">Les Valeurs <span className="text-thin">qui nous guident</span></h2>
+            <span className="overline-red">{t(translations, 'about_principles_overline')}</span>
+            <h2 className="h2-standard">
+              {t(translations, 'about_principles_title_1')} 
+              <span className="text-thin">{t(translations, 'about_principles_title_2')}</span>
+            </h2>
             <p className="p-hero-large text-gray-600 mt-4 mx-auto" style={{ maxWidth: '800px' }}>
-              Chaque décision que nous prenons est guidée par ces quatre piliers fondamentaux qui définissent notre approche et garantissent l'excellence de nos services.
+              {t(translations, 'about_principles_desc')}
             </p>
           </div>
           
@@ -103,23 +118,23 @@ const QuiSommesNous = () => {
             {[
               { 
                 icon: Shield, 
-                title: 'Intégrité', 
-                desc: 'Une éthique irréprochable et une transparence totale dans toutes nos interventions.' 
+                title: t(translations, 'value_integrity_title'), 
+                desc: t(translations, 'value_integrity_desc') 
               },
               { 
                 icon: Star, 
-                title: 'Excellence', 
-                desc: 'La quête permanente de la qualité supérieure et de la précision analytique.' 
+                title: t(translations, 'value_excellence_title'), 
+                desc: t(translations, 'value_excellence_desc') 
               },
               { 
                 icon: Scale, 
-                title: 'Indépendance', 
-                desc: 'Des évaluations objectives et impartiales pour une redevabilité réelle envers les bénéficiaires.' 
+                title: t(translations, 'value_independence_title'), 
+                desc: t(translations, 'value_independence_desc') 
               },
               { 
                 icon: Zap, 
-                title: 'Performance', 
-                desc: 'Des recommandations stratégiques orientées vers l\'impact et l\'amélioration durable.' 
+                title: t(translations, 'value_performance_title'), 
+                desc: t(translations, 'value_performance_desc') 
               }
             ].map((principle, i) => (
               <motion.div 
@@ -142,14 +157,14 @@ const QuiSommesNous = () => {
       <section className="section bg-white team-section-light">
         <div className="container">
           <div className="section-header-center">
-            <span className="overline-gold">NOTRE ÉQUIPE</span>
+            <span className="overline-gold">{t(translations, 'about_team_overline')}</span>
           </div>
 
           <div className="team-grid-architectural">
             {loading ? (
               [1, 2].map(i => <div key={i} className="skeleton-team-card" />)
             ) : data?.consultants?.map(member => (
-              <ConsultantDisplay key={member.id} member={member} />
+              <ConsultantDisplay key={member.id} member={member} language={language} />
             ))}
           </div>
         </div>
@@ -158,7 +173,7 @@ const QuiSommesNous = () => {
   );
 };
 
-const ConsultantDisplay = ({ member }) => (
+const ConsultantDisplay = ({ member, language }) => (
   <motion.div 
     variants={itemVariants}
     className="consultant-architect-card"
@@ -179,8 +194,8 @@ const ConsultantDisplay = ({ member }) => (
     </div>
     <div className="member-data">
       <h3 className="member-name">{member.nom}</h3>
-      <span className="member-role text-red">{member.poste_fr}</span>
-      <p className="member-bio line-clamp-3">{member.bio_fr}</p>
+      <span className="member-role text-red">{language === 'en' ? (member.poste_en || member.poste_fr) : member.poste_fr}</span>
+      <p className="member-bio line-clamp-3">{language === 'en' ? (member.bio_en || member.bio_fr) : member.bio_fr}</p>
     </div>
   </motion.div>
 );

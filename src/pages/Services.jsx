@@ -4,6 +4,8 @@ import useFetch from '../hooks/useFetch';
 import { servicesApi } from '../services/api';
 import { Lightbulb } from 'lucide-react';
 import { ServiceSkeleton } from '../components/UI/Skeleton';
+import { useLanguage } from '../contexts/LanguageContext';
+import translations from '../data/translations';
 import './Services.css';
 
 // ─── Résolution dynamique d'icône Lucide ─────────────────────────────────────
@@ -34,6 +36,7 @@ const DynamicIcon = ({ name, size = 52 }) => {
 };
 
 const Services = () => {
+  const { language, t } = useLanguage();
   const { data, loading, error } = useFetch(servicesApi);
 
   const containerVariants = {
@@ -55,18 +58,18 @@ const Services = () => {
       className="services-page"
     >
       <section className="section services-header container">
-        <motion.h1 variants={itemVariants} className="section-title">NOS SERVICES</motion.h1>
+        <motion.h1 variants={itemVariants} className="section-title">{t(translations, 'services_page_title')}</motion.h1>
         <motion.p variants={itemVariants} className="services-intro">
-          Une gamme complète de solutions de conseil stratégique adaptées à vos besoins en RDC.
+          {t(translations, 'services_intro')}
         </motion.p>
       </section>
 
       <section className="section bg-light">
         <div className="container">
           <motion.div className="expertise-header-box" variants={itemVariants}>
-            <h2 className="services-subtitle">NOTRE CŒUR DE MÉTIER</h2>
+            <h2 className="services-subtitle">{t(translations, 'services_core_title')}</h2>
             <p className="expertise-lead">
-              EPHOD Consulting s'appuie sur des piliers fondamentaux pour accompagner les acteurs humanitaires et de développement.
+              {t(translations, 'services_core_lead')}
             </p>
           </motion.div>
 
@@ -86,9 +89,12 @@ const Services = () => {
                   <div className="expertise-service-icon">
                     <DynamicIcon name={service.icon_class} size={32} />
                   </div>
-                  <h3>{service.title_fr}</h3>
-                  {service.description_fr && (
-                    <div className="service-description-small" dangerouslySetInnerHTML={{ __html: service.description_fr }} />
+                  <h3>{language === 'en' ? (service.title_en || service.title_fr) : service.title_fr}</h3>
+                  {(language === 'en' ? (service.description_en || service.description_fr) : service.description_fr) && (
+                    <div 
+                      className="service-description-small" 
+                      dangerouslySetInnerHTML={{ __html: (language === 'en' ? (service.description_en || service.description_fr) : service.description_fr) }} 
+                    />
                   )}
                 </motion.div>
               ))}

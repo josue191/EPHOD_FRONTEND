@@ -7,6 +7,8 @@ import { useSettings } from '../contexts/SettingsContext';
 import * as LucideIcons from 'lucide-react';
 import EPHOD_INFO from '../data/ephod';
 import { ProjectSkeleton } from '../components/UI/Skeleton';
+import { useLanguage } from '../contexts/LanguageContext';
+import translations from '../data/translations';
 import './Home.css';
 
 const LOCAL_PARTNERS = [
@@ -113,6 +115,7 @@ const SpotlightCard = ({ children, className }) => {
 
 // ─── Page Home ───────────────────────────────────────────────────────────────
 const Home = () => {
+  const { language, t } = useLanguage();
   const { settings } = useSettings();
   const [currentNewsIndex, setCurrentNewsIndex] = useState(0);
   const { data, loading } = useFetch(homeApi);
@@ -145,7 +148,7 @@ const Home = () => {
     visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } },
   };
 
-  const currentTagline = settings.hero_title || EPHOD_INFO.tagline;
+  const currentTagline = (language === 'en' && settings.hero_title_en) ? settings.hero_title_en : (settings.hero_title || EPHOD_INFO.tagline);
   // Image par défaut si aucune image n'est définie dans le backend
   const DEFAULT_HERO = 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop';
   const heroBg = settings.hero_image ? getStorageUrl(settings.hero_image) : DEFAULT_HERO;
@@ -186,8 +189,8 @@ const Home = () => {
             transition={{ delay: 2, duration: 1.2 }}
           >
             <p>
-              Leader de la consultante stratégique et technique en{' '}
-              <span className="text-highlight">République Démocratique du Congo</span>.
+              {t(translations, 'home_lead_consultancy')}{' '}
+              <span className="text-highlight">{t(translations, 'home_rdc_highlight')}</span>.
             </p>
           </motion.div>
 
@@ -196,7 +199,7 @@ const Home = () => {
             className="hero-actions"
             transition={{ delay: 2.2 }}
           >
-            <Link to="/contact"      className="btn btn-glass-outline">Lancer un projet</Link>
+            <Link to="/contact"      className="btn btn-glass-outline">{t(translations, 'home_start_project')}</Link>
           </motion.div>
         </div>
       </section>
@@ -211,28 +214,27 @@ const Home = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="section-title">NOS DOMAINES D'EXPERTISE</h2>
+            <h2 className="section-title">{t(translations, 'home_expertise_title')}</h2>
             <p className="section-subtitle">
-              Une expertise multisectorielle pour répondre aux défis complexes du développement et de l'action humanitaire.
+              {t(translations, 'home_expertise_subtitle')}
             </p>
           </motion.div>
 
           <div className="expertise-grid-standard">
             {services.length > 0 ? (
-              services.slice(0, 6).map((service, i) => (
-                <SpotlightCard key={i} className="expertise-card-elite">
-                  <div className="expertise-icon-wrapper-v2">
-                    {/* Support pour FontAwesome (backend) ou Lucide (fallback) */}
-                    {service.icon_class ? (
-                      <i className={`${service.icon_class} fa-2x relative z-10`} />
-                    ) : (
-                      <LucideIcons.Activity size={32} className="relative z-10" />
-                    )}
-                  </div>
-                  <h3 className="expertise-title-v2">{service.title_fr}</h3>
-                  <p className="expertise-desc-v2">{service.description_fr}</p>
-                </SpotlightCard>
-              ))
+              services.slice(0, 6).map((service, i) => {
+                // icon_class contient un nom Lucide (ex: "Search", "BarChart3")
+                const IconComp = LucideIcons[service.icon_class] || LucideIcons.Activity;
+                return (
+                  <SpotlightCard key={i} className="expertise-card-elite">
+                    <div className="expertise-icon-wrapper-v2">
+                      <IconComp size={32} />
+                    </div>
+                    <h3 className="expertise-title-v2">{language === 'en' ? (service.title_en || service.title_fr) : service.title_fr}</h3>
+                    <p className="expertise-desc-v2">{language === 'en' ? (service.description_en || service.description_fr) : service.description_fr}</p>
+                  </SpotlightCard>
+                );
+              })
             ) : (
               EPHOD_INFO.domains.slice(0, 4).map((domain, i) => {
                 const IconComp = LucideIcons[domain.icon] || LucideIcons.Activity;
@@ -250,7 +252,7 @@ const Home = () => {
           </div>
 
           <div className="view-all-services">
-            <Link to="/nos-services" className="btn btn-outline">Voir tous nos services</Link>
+            <Link to="/nos-services" className="btn btn-outline">{t(translations, 'home_view_all_services')}</Link>
           </div>
         </div>
       </section>
@@ -260,12 +262,12 @@ const Home = () => {
         <div className="container news-flex">
           <div className="news-left">
             <h2 className="news-gold-title">
-              RETROUVEZ ICI<br />
-              NOS DERNIÈRES<br />
-              ACTUALITÉS..
+              {t(translations, 'home_news_title_1')}<br />
+              {t(translations, 'home_news_title_2')}<br />
+              {t(translations, 'home_news_title_3')}
             </h2>
             <Link to="/nos-realisations" className="btn btn-primary-burgundy">
-              Toutes nos réalisations →
+              {t(translations, 'home_all_projects')}
             </Link>
           </div>
 
@@ -299,14 +301,14 @@ const Home = () => {
                       loading="lazy"
                     />
                     <div className="news-card-content">
-                      <h3>{newsItems[currentNewsIndex]?.title_fr}</h3>
+                      <h3>{language === 'en' ? (newsItems[currentNewsIndex]?.title_en || newsItems[currentNewsIndex]?.title_fr) : newsItems[currentNewsIndex]?.title_fr}</h3>
                       <p>
-                        {newsItems[currentNewsIndex]?.description_fr
+                        {((language === 'en' ? (newsItems[currentNewsIndex]?.description_en || newsItems[currentNewsIndex]?.description_fr) : newsItems[currentNewsIndex]?.description_fr))
                            ?.replace(/<[^>]*>/g, '')
                            .substring(0, 150)}...
                       </p>
                       <Link to="/nos-realisations" className="btn btn-glass-outline" style={{ display: 'inline-flex', marginTop: '1rem' }}>
-                        En savoir plus
+                        {t(translations, 'learn_more')}
                       </Link>
                     </div>
                     <motion.div
@@ -367,10 +369,10 @@ const Home = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            PARTENAIRES ET COLLABORATEURS
+            {t(translations, 'home_partners_title')}
           </motion.h2>
           <p className="partners-subtitle">
-            Des organisations internationales, ONG et institutions qui nous accordent leur confiance.
+            {t(translations, 'home_partners_subtitle')}
           </p>
         </div>
         <PartnersGrid partners={partners} />

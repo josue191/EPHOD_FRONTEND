@@ -2,15 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { completedProjectsApi, ongoingProjectsApi, getStorageUrl } from '../services/api';
 import { ProjectSkeleton } from '../components/UI/Skeleton';
-import EPHOD_INFO from '../data/ephod';
+import { useLanguage } from '../contexts/LanguageContext';
+import translations from '../data/translations';
 import './Realisations.css';
 
-const statusLabel = {
-  COMPLETED: 'Terminé',
-  IN_PROGRESS: 'En cours',
+const getStatusLabel = (t, status) => {
+  return status === 'COMPLETED' ? t(translations, 'status_completed') : t(translations, 'status_ongoing');
 };
 
-const ProjectCard = ({ project }) => (
+const ProjectCard = ({ project, t, language }) => (
   <motion.div
     className="project-card"
     initial={{ opacity: 0, y: 30 }}
@@ -22,24 +22,24 @@ const ProjectCard = ({ project }) => (
       {project.image_path ? (
         <img
           src={getStorageUrl(project.image_path)}
-          alt={project.title_fr}
+          alt={language === 'en' ? (project.title_en || project.title_fr) : project.title_fr}
           className="card-image"
         />
       ) : (
         <div className="card-image-placeholder" />
       )}
       <div className={`card-status ${project.status === 'COMPLETED' ? 'completed' : 'ongoing'}`}>
-        {statusLabel[project.status] || project.status}
+        {getStatusLabel(t, project.status)}
       </div>
     </div>
     <div className="card-content">
-      <h3 className="card-title">{project.title_fr}</h3>
+      <h3 className="card-title">{language === 'en' ? (project.title_en || project.title_fr) : project.title_fr}</h3>
       {project.client_name && (
-        <p className="card-client">Client : {project.client_name}</p>
+        <p className="card-client">{t(translations, 'label_client')} : {project.client_name}</p>
       )}
       <p className="card-description">
-        {project.description_fr
-          ? project.description_fr.replace(/<[^>]*>/g, '').substring(0, 130) + '…'
+        {(language === 'en' ? (project.description_en || project.description_fr) : project.description_fr)
+          ? (language === 'en' ? (project.description_en || project.description_fr) : project.description_fr).replace(/<[^>]*>/g, '').substring(0, 130) + '…'
           : ''}
       </p>
       <div className="card-actions">
@@ -50,16 +50,16 @@ const ProjectCard = ({ project }) => (
             rel="noreferrer"
             className="card-link pdf-link"
           >
-            Télécharger le rapport ↗
+            {t(translations, 'download_report')}
           </a>
         )}
-        <span className="card-link">En savoir plus +</span>
       </div>
     </div>
   </motion.div>
 );
 
 const Realisations = ({ initialTab = 'COMPLETED' }) => {
+  const { language, t } = useLanguage();
   const [activeTab, setActiveTab] = useState(initialTab);
   const [projects, setProjects]   = useState([]);
   const [loading, setLoading]     = useState(true);
@@ -77,7 +77,7 @@ const Realisations = ({ initialTab = 'COMPLETED' }) => {
           : await ongoingProjectsApi();
         setProjects(response.data.realisations || []);
       } catch (err) {
-        setError('Impossible de charger les projets.');
+        setError(t(translations, 'error_load_projects'));
       } finally {
         setLoading(false);
       }
@@ -104,42 +104,16 @@ const Realisations = ({ initialTab = 'COMPLETED' }) => {
       className="realisations-page"
     >
       <section className="section realisations-header container">
-        <motion.h1 variants={itemVariants} className="section-title">NOS RÉALISATIONS</motion.h1>
+        <motion.h1 variants={itemVariants} className="section-title">{t(translations, 'realisations_page_title')}</motion.h1>
         <motion.p variants={itemVariants} className="realisations-intro">
-          Une expertise reconnue au service du développement durable et de l'action humanitaire.
+          {t(translations, 'realisations_intro')}
         </motion.p>
-      </section>
-
-      {/* ── PROJETS PHARES (Featured) ─────────────────────────────────── */}
-      <section className="section featured-projects-section">
-        <div className="container">
-          <motion.h2 className="realisations-subtitle" variants={itemVariants}>
-            NOS PROJETS PHARES
-          </motion.h2>
-          <div className="featured-grid">
-            {EPHOD_INFO.featured_projects.map((fp, i) => (
-              <motion.div 
-                key={i} 
-                className="featured-card"
-                variants={itemVariants}
-                viewport={{ once: true }}
-              >
-                <div className="featured-card-content">
-                  <div className="featured-badge">Projet Clé</div>
-                  <h3 className="featured-title">{fp.title}</h3>
-                  <p className="featured-client">Mandataire : {fp.client}</p>
-                  <p className="featured-desc">{fp.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* ── TABS & LISTING ────────────────────────────────────────────── */}
       <div className="tab-container container">
         <motion.h2 className="realisations-subtitle no-margin" variants={itemVariants}>
-          BIBLIOTHÈQUE DE PROJETS
+          {t(translations, 'realisations_library_title')}
         </motion.h2>
         <div className="tabs">
           <button
@@ -147,14 +121,14 @@ const Realisations = ({ initialTab = 'COMPLETED' }) => {
             className={`tab-btn ${activeTab === 'COMPLETED' ? 'active' : ''}`}
             onClick={() => setActiveTab('COMPLETED')}
           >
-            TERMINÉES
+            {t(translations, 'tab_completed')}
           </button>
           <button
             id="tab-ongoing"
             className={`tab-btn ${activeTab === 'ONGOING' ? 'active' : ''}`}
             onClick={() => setActiveTab('ONGOING')}
           >
-            EN COURS
+            {t(translations, 'tab_ongoing')}
           </button>
         </div>
       </div>
@@ -179,11 +153,11 @@ const Realisations = ({ initialTab = 'COMPLETED' }) => {
               >
                 {projects.length > 0 ? (
                   projects.map((project) => (
-                    <ProjectCard key={project.id} project={project} />
+                    <ProjectCard key={project.id} project={project} t={t} language={language} />
                   ))
                 ) : (
                   <div className="empty-state">
-                    <p className="no-projects">Consultez nos projets phares ci-dessus ou revenez bientôt pour plus de détails.</p>
+                    <p className="no-projects">{t(translations, 'no_projects_msg')}</p>
                   </div>
                 )}
               </motion.div>

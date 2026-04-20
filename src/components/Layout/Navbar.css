@@ -131,10 +131,38 @@
 
 @media (max-width: 1100px) {
   .nav-links {
-    display: none; /* Desktop only for full utils */
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background-color: #ffffff;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+    z-index: 2000;
+  }
+
+  .nav-links.open {
+    right: 0;
+    display: flex; /* Override display: none if present */
+  }
+
+  .nav-utils {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    width: 100%;
+    justify-content: center;
   }
   
   .mobile-toggle {
     display: block;
+    z-index: 2100;
   }
 }

@@ -2,9 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Menu, X, Globe } from 'lucide-react';
+import { useLanguage } from '../../contexts/LanguageContext';
+import translations from '../../data/translations';
 import './Navbar.css';
 
 const Navbar = () => {
+  const { language, toggleLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -20,12 +23,12 @@ const Navbar = () => {
   const closeMenu = () => setIsOpen(false);
 
   const navLinks = [
-    { name: 'ACCUEIL',           path: '/' },
-    { name: 'QUI SOMMES-NOUS',  path: '/qui-sommes-nous' },
-    { name: 'NOS SERVICES',     path: '/nos-services' },
-    { name: 'NOS RÉALISATIONS', path: '/nos-realisations' },
-    { name: "OFFRE D'EMPLOI",   path: '/offres-d-emploi' },
-    { name: 'CONTACT',          path: '/contact' },
+    { name: t(translations, 'nav_home'),     path: '/' },
+    { name: t(translations, 'nav_about'),    path: '/qui-sommes-nous' },
+    { name: t(translations, 'nav_services'), path: '/nos-services' },
+    { name: t(translations, 'nav_projects'), path: '/nos-realisations' },
+    { name: t(translations, 'nav_careers'),  path: '/offres-d-emploi' },
+    { name: t(translations, 'nav_contact'),  path: '/contact' },
   ];
 
   const containerVariants = {
@@ -66,9 +69,9 @@ const Navbar = () => {
             </motion.div>
           ))}
           
-          <div className="nav-utils">
+          <div className="nav-utils" onClick={toggleLanguage} style={{ cursor: 'pointer' }}>
             <Globe size={18} className="util-icon" />
-            <span className="lang-toggle">FR</span>
+            <span className="lang-toggle">{language.toUpperCase()}</span>
           </div>
         </motion.div>
 

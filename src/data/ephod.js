@@ -13,6 +13,7 @@ export const EPHOD_INFO = {
   ungm:    '1175536',
 
   tagline: 'EXPERTISE EN PLANIFICATION HUMANITAIRE ET OPERATIONNALISATION DU DEVELOPPEMENT',
+  tagline_en: 'EXPERTISE IN HUMANITARIAN PLANNING AND DEVELOPMENT OPERATIONALIZATION',
 
   description:
     "EPHOD Consulting est un cabinet de consultance congolais spécialisé dans l'évaluation indépendante, " +
@@ -20,6 +21,12 @@ export const EPHOD_INFO = {
     "et des institutions publiques en République Démocratique du Congo. Implanté à Beni, Goma et Kinshasa, " +
     "le cabinet intervient sur l'ensemble du territoire national, y compris dans les zones à accès complexe, " +
     "en proposant des solutions techniques adaptées aux contextes fragiles, d'urgence et post-conflit.",
+  description_en:
+    "EPHOD Consulting is a Congolese consultancy firm specializing in independent evaluation, " +
+    "strategic support and capacity building for humanitarian, development organizations " +
+    "and public institutions in the Democratic Republic of Congo. Based in Beni, Goma and Kinshasa, " +
+    "the firm operates throughout the national territory, including in areas with complex access, " +
+    "offering technical solutions adapted to fragile, emergency and post-conflict contexts.",
 
   mission:
     "Fort d'une approche méthodologique rigoureuse et alignée sur les standards internationaux " +
@@ -28,6 +35,13 @@ export const EPHOD_INFO = {
     "environnements complexes. Le cabinet accompagne ses partenaires tout au long du cycle de projet, " +
     "en produisant des analyses et recommandations stratégiques orientées vers la performance, la " +
     "redevabilité et l'amélioration durable de l'impact des interventions.",
+  mission_en:
+    "With a rigorous methodological approach aligned with international standards " +
+    "(OECD-DAC, ANALP, CHS), EPHOD CONSULTING distinguishes itself by its analytical independence, " +
+    "its fine understanding of local dynamics and its operational deployment capacity in " +
+    "complex environments. The firm accompanies its partners throughout the project cycle, " +
+    "producing analyses and strategic recommendations oriented towards performance, " +
+    "accountability and the sustainable improvement of intervention impact.",
 
   // ── Contacts ────────────────────────────────────────────────────────────
   phones: ['+243 830 517 419', '+243 975 418 640', '+243 995 350 143'],
@@ -36,15 +50,21 @@ export const EPHOD_INFO = {
   offices: [
     {
       city: 'Beni',
+      city_en: 'Beni',
       address: 'RN4, en face d\'ENERA, Entrée station KVG, N°6, Av. Opienge, Q. Mabakanga, Com. Ruwenzori',
+      address_en: 'RN4, opposite ENERA, KVG station entrance, N°6, Av. Opienge, Q. Mabakanga, Com. Ruwenzori',
     },
     {
       city: 'Goma',
+      city_en: 'Goma',
       address: 'Q. Kyeshero, Av. Kituku N°13',
+      address_en: 'Q. Kyeshero, Av. Kituku N°13',
     },
     {
       city: 'Kinshasa',
+      city_en: 'Kinshasa',
       address: 'Q. Ma Campagne, Av. Kapaya N°03, Commune de Ngaliema',
+      address_en: 'Q. Ma Campagne, Av. Kapaya N°03, Ngaliema Municipality',
     },
   ],
 
@@ -85,20 +105,6 @@ export const EPHOD_INFO = {
       description:
         'Intégration des dimensions transversales : genre, protection, inclusion sociale, ' +
         'redevabilité (AAP) et analyse de sensibilité aux conflits.',
-    },
-    {
-      icon: 'Banknote',
-      title: 'Interventions Cash & Transferts',
-      description:
-        "Appui aux interventions cash (Mobile Money, Cash Express, Rémittences), " +
-        "post distribution monitoring (PDM) et analyse des risques de protection liés aux TEUM.",
-    },
-    {
-      icon: 'Truck',
-      title: 'Logistique en Zones Complexes',
-      description:
-        'Livraison de biens et services dans les zones difficiles d\'accès pour les acteurs ' +
-        'humanitaires, le secteur privé et les services étatiques.',
     },
   ],
 

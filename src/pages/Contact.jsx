@@ -1,12 +1,30 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
+import L from 'leaflet';
 import { contactApi } from '../services/api';
 import { useSettings } from '../contexts/SettingsContext';
+import { useLanguage } from '../contexts/LanguageContext';
+import translations from '../data/translations';
 import EPHOD_INFO from '../data/ephod';
 import './Contact.css';
 
+// Reparation des icones Leaflet (probleme connu avec Vite/Webpack)
+import markerIcon from 'leaflet/dist/images/marker-icon.png';
+import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+
+let DefaultIcon = L.icon({
+    iconUrl: markerIcon,
+    shadowUrl: markerShadow,
+    iconSize: [25, 41],
+    iconAnchor: [12, 41]
+});
+L.Marker.prototype.options.icon = DefaultIcon;
+
 const Contact = () => {
+  const { language, t } = useLanguage();
   const { settings } = useSettings();
 
   const [formData, setFormData] = useState({
@@ -24,20 +42,20 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus({ type: 'loading', message: 'Envoi en cours...' });
+    setStatus({ type: 'loading', message: language === 'en' ? 'Sending...' : 'Envoi en cours...' });
 
     try {
       const response = await contactApi(formData);
-      setStatus({ type: 'success', message: response.data.success });
+      setStatus({ type: 'success', message: language === 'en' ? t(translations, 'contact_success') : (response.data.success || t(translations, 'contact_success')) });
       setFormData({ name: '', email: '', phone: '', subject: '', content: '' });
     } catch (err) {
       if (err.response?.status === 422) {
         const firstError = Object.values(err.response.data.errors)[0][0];
         setStatus({ type: 'error', message: firstError });
       } else if (err.response?.status === 429) {
-        setStatus({ type: 'error', message: 'Trop de messages envoyés. Veuillez patienter une minute.' });
+        setStatus({ type: 'error', message: language === 'en' ? 'Too many messages. Please try again later.' : 'Trop de messages envoyés. Veuillez patienter une minute.' });
       } else {
-        setStatus({ type: 'error', message: "Une erreur est survenue lors de l'envoi du message." });
+        setStatus({ type: 'error', message: t(translations, 'contact_error') });
       }
     }
   };
@@ -59,9 +77,9 @@ const Contact = () => {
       className="contact-page"
     >
       <section className="section contact-header container">
-        <motion.h1 variants={itemVariants} className="section-title">CONTACTEZ-NOUS</motion.h1>
+        <motion.h1 variants={itemVariants} className="section-title">{t(translations, 'contact_page_title')}</motion.h1>
         <motion.p variants={itemVariants} className="contact-intro">
-          Discutons de vos projets et découvrons comment nous pouvons vous aider à atteindre vos objectifs.
+          {t(translations, 'contact_intro')}
         </motion.p>
       </section>
 
@@ -74,10 +92,10 @@ const Contact = () => {
                 <MapPin size={24} className="info-icon" />
               </div>
               <div>
-                <h4>Nos Bureaux</h4>
+                <h4>{language === 'en' ? 'Our Offices' : 'Nos Bureaux'}</h4>
                 {EPHOD_INFO.offices.map((office, idx) => (
                   <div key={idx} className="office-item-contact">
-                    <strong>{office.city} :</strong> {office.address}
+                    <strong>{language === 'en' ? (office.city_en || office.city) : office.city} :</strong> {language === 'en' ? (office.address_en || office.address) : office.address}
                   </div>
                 ))}
               </div>
@@ -87,7 +105,7 @@ const Contact = () => {
                 <Phone size={24} className="info-icon" />
               </div>
               <div>
-                <h4>Téléphone</h4>
+                <h4>{t(translations, 'label_phone')}</h4>
                 {EPHOD_INFO.phones.map((p, idx) => (
                   <a key={idx} href={`tel:${p.replace(/\s/g, '')}`} className="info-link block-link">{p}</a>
                 ))}
@@ -108,10 +126,11 @@ const Contact = () => {
 
           {/* Formulaire */}
           <motion.div className="contact-form-wrapper" variants={itemVariants}>
+            <h3 className="form-title-contact">{t(translations, 'contact_form_title')}</h3>
             <form onSubmit={handleSubmit} className="contact-form">
               <div className="form-grid">
                 <div className="form-group">
-                  <label htmlFor="contact-name">Nom complet *</label>
+                  <label htmlFor="contact-name">{t(translations, 'label_name')} *</label>
                   <input
                     id="contact-name"
                     type="text"
@@ -123,7 +142,7 @@ const Contact = () => {
                   />
                 </div>
                 <div className="form-group">
-                  <label htmlFor="contact-email">Email *</label>
+                  <label htmlFor="contact-email">{t(translations, 'label_email')} *</label>
                   <input
                     id="contact-email"
                     type="email"
@@ -135,7 +154,7 @@ const Contact = () => {
                   />
                 </div>
                 <div className="form-group">
-                  <label htmlFor="contact-phone">Téléphone</label>
+                  <label htmlFor="contact-phone">{t(translations, 'label_phone')}</label>
                   <input
                     id="contact-phone"
                     type="tel"
@@ -146,7 +165,7 @@ const Contact = () => {
                   />
                 </div>
                 <div className="form-group">
-                  <label htmlFor="contact-subject">Sujet</label>
+                  <label htmlFor="contact-subject">{t(translations, 'label_subject')}</label>
                   <input
                     id="contact-subject"
                     type="text"
@@ -157,7 +176,7 @@ const Contact = () => {
                   />
                 </div>
                 <div className="form-group full-width">
-                  <label htmlFor="contact-content">Message *</label>
+                  <label htmlFor="contact-content">{t(translations, 'label_message')} *</label>
                   <textarea
                     id="contact-content"
                     name="content"
@@ -165,7 +184,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     rows="6"
-                    placeholder="Expliquez-nous votre besoin..."
+                    placeholder={language === 'en' ? 'Tell us about your needs...' : 'Expliquez-nous votre besoin...'}
                   />
                 </div>
               </div>
@@ -185,16 +204,51 @@ const Contact = () => {
                 )}
               </AnimatePresence>
 
-              <button
+                <button
                 type="submit"
                 className={`btn btn-primary submit-btn ${status.type === 'loading' ? 'loading' : ''}`}
                 disabled={status.type === 'loading'}
               >
-                {status.type === 'loading' ? 'ENVOI...' : (
-                  <>ENVOYER LE MESSAGE <Send size={18} /></>
+                {status.type === 'loading' ? (language === 'en' ? 'SENDING...' : 'ENVOI...') : (
+                  <>{language === 'en' ? 'SEND MESSAGE' : 'ENVOYER LE MESSAGE'} <Send size={18} /></>
                 )}
               </button>
             </form>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── MAP SECTION ──────────────────────────────────────────────────── */}
+      <section className="section map-section">
+        <div className="container">
+          <motion.div 
+            className="section-header-centered"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="section-title">{t(translations, 'map_title')}</h2>
+          </motion.div>
+          
+          <motion.div 
+            className="map-wrapper-leaflet"
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <MapContainer center={[-4.3217, 15.3048]} zoom={13} scrollWheelZoom={false} style={{ height: '450px', width: '100%', borderRadius: '12px' }}>
+              <TileLayer
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              />
+              <Marker position={[-4.3217, 15.3048]}>
+                <Popup>
+                  <strong>EPHOD Consulting</strong><br />
+                  Kinshasa, DRC
+                </Popup>
+              </Marker>
+            </MapContainer>
           </motion.div>
         </div>
       </section>
