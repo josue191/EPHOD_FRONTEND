@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { completedProjectsApi, ongoingProjectsApi, getStorageUrl } from '../services/api';
 import { ProjectSkeleton } from '../components/UI/Skeleton';
+import { Download } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import translations from '../data/translations';
 import './Realisations.css';
@@ -48,8 +49,9 @@ const ProjectCard = ({ project, t, language }) => (
             href={getStorageUrl(project.pdf_path)}
             target="_blank"
             rel="noreferrer"
-            className="card-link pdf-link"
+            className="btn-download"
           >
+            <Download size={18} />
             {t(translations, 'download_report')}
           </a>
         )}

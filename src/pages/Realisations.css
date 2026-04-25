@@ -283,12 +283,28 @@
   color: var(--color-primary);
 }
 
-.pdf-link {
-  color: var(--color-accent-gold);
+.btn-download {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-primary);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 10px rgba(168, 28, 58, 0.15);
 }
 
-.pdf-link:hover {
-  color: var(--color-primary);
+.btn-download:hover {
+  background: var(--color-black);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  color: white;
 }
 
 .empty-state {

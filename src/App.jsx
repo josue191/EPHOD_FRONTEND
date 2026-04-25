@@ -16,14 +16,17 @@ const QuiSommesNous  = lazy(() => import('./pages/QuiSommesNous'));
 const Services       = lazy(() => import('./pages/Services'));
 const Realisations   = lazy(() => import('./pages/Realisations'));
 const OffresEmploi   = lazy(() => import('./pages/OffresEmploi'));
+const JobDetail      = lazy(() => import('./pages/JobDetail'));
 const Contact        = lazy(() => import('./pages/Contact'));
 import BackToTop from './components/UI/BackToTop';
 import CustomCursor from './components/UI/CustomCursor';
+import ScrollToTop from './components/UI/ScrollToTop';
 
 function App() {
   return (
     <HelmetProvider>
       <Router>
+        <ScrollToTop />
         <div className="app-wrapper">
           <CustomCursor />
           <Navbar />
@@ -37,6 +40,7 @@ function App() {
                     <Route path="/nos-services" element={<Services />} />
                     <Route path="/nos-realisations" element={<Realisations initialTab="COMPLETED" />} />
                     <Route path="/offres-d-emploi" element={<OffresEmploi />} />
+                    <Route path="/offres-d-emploi/:id" element={<JobDetail />} />
                     <Route path="/contact" element={<Contact />} />
                   </Routes>
                 </Suspense>

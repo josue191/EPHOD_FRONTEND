@@ -73,7 +73,15 @@ const QuiSommesNous = () => {
               <Target size={20} />
             </div>
             <h2 className="h2-subtitle">{t(translations, 'about_mission_title')}</h2>
-            <p className="p-classic">{fullContent}</p>
+            {loadingSettings ? (
+              <div className="p-classic" style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '1.5rem' }}>
+                <Skeleton width="100%" height="20px" />
+                <Skeleton width="100%" height="20px" />
+                <Skeleton width="80%" height="20px" />
+              </div>
+            ) : (
+              <p className="p-classic">{fullContent}</p>
+            )}
             <div className="certifications-list">
               {['OCDE-CAD', 'ANALP', 'CHS', 'UNGM'].map(cert => (
                 <span key={cert} className="cert-tag">{cert}</span>
@@ -88,11 +96,15 @@ const QuiSommesNous = () => {
             transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
             className="about-team-photo-wrapper"
           >
-            <img 
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" 
-              alt="L'équipe EPHOD Consulting" 
-              className="about-team-photo"
-            />
+            {loadingSettings ? (
+              <Skeleton width="100%" height="100%" style={{ minHeight: '400px', borderRadius: '24px' }} />
+            ) : (
+              <img 
+                src={settings.about_image ? getStorageUrl(settings.about_image) : "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop"} 
+                alt="L'équipe EPHOD Consulting" 
+                className="about-team-photo"
+              />
+            )}
           </motion.div>
         </div>
       </section>

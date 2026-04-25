@@ -25,6 +25,7 @@ export const servicesApi = () => api.get('/nos-services');
 export const completedProjectsApi = () => api.get('/nos-realisations');
 export const ongoingProjectsApi = () => api.get('/en-cours-de-realisation');
 export const jobsApi = () => api.get('/offres-d-emploi');
+export const jobDetailApi = (id) => api.get(`/offres-d-emploi/${id}`);
 export const contactApi = (data) => api.post('/contact', data);
 export const postulerApi = (offreId, formData) => api.post(`/offres-d-emploi/${offreId}/postuler`, formData, {
   headers: { 'Content-Type': 'multipart/form-data' }
